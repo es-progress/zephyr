@@ -85,17 +85,12 @@ source "${PROJECT_ROOT}/bin/bootstrap.sh"
 check-not-root
 
 profile="${1:?Profile missing}"
+repo=
 web_root=
 def_virt_host_name=
 def_virt_host_subject=
 def_virt_host_cert_key=RSA,rsa_keygen_bits:4096
 root_ca_name=
-
-print-header Add APT repo: ppa:ondrej/apache2...
-sudo add-apt-repository --yes --no-update ppa:ondrej/apache2
-print-finish
-
-install-apt apache2
 
 # shellcheck disable=SC2310,SC2311
 if file=$(cfg-get "${profile}" system/global.cfg); then
@@ -107,21 +102,38 @@ if file=$(cfg-get "${profile}" system/local.cfg); then
 fi
 # shellcheck disable=SC2310,SC2311
 if file=$(cfg-get "${profile}" services/global.cfg); then
+    cfg-eval "${file}" apache
+fi
+# shellcheck disable=SC2310,SC2311
+if file=$(cfg-get "${profile}" services/local.cfg); then
+    cfg-eval "${file}" apache
+fi
+
+[[ -z "${repo}" ]] && error-exit Missing repo
+[[ -z "${web_root}" ]] && error-exit Missing web_root
+[[ -z "${def_virt_host_subject}" ]] && error-exit Missing def_virt_host_subject
+[[ -z "${def_virt_host_name}" ]] && error-exit Missing def_virt_host_name
+[[ -z "${root_ca_name}" ]] && error-exit Missing root_ca_name
+
+print-header Add APT repo...
+tmp_file=$(mktemp)
+curl-get https://packages.sury.org/debsuryorg-archive-keyring.deb "${tmp_file}" --progress-meter --progress-bar
+sudo dpkg -i "${tmp_file}"
+echo "${repo}" | sudo tee /etc/apt/sources.list.d/apache2.list > /dev/null
+print-finish
+
+install-apt apache2
+
+# shellcheck disable=SC2310,SC2311
+if file=$(cfg-get "${profile}" services/global.cfg); then
     _install-module global "${file}"
     _enable-conf global "${file}"
-    cfg-eval "${file}" apache
 fi
 # shellcheck disable=SC2310,SC2311
 if file=$(cfg-get "${profile}" services/local.cfg); then
     _install-module local "${file}"
     _enable-conf local "${file}"
-    cfg-eval "${file}" apache
 fi
-
-[[ -z "${web_root}" ]] && error-exit Missing web_root
-[[ -z "${def_virt_host_subject}" ]] && error-exit Missing def_virt_host_subject
-[[ -z "${def_virt_host_name}" ]] && error-exit Missing def_virt_host_name
-[[ -z "${root_ca_name}" ]] && error-exit Missing root_ca_name
 
 print-status Create default web dirs...
 sudo mkdir -p "${web_root}/default"

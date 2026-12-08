@@ -43,6 +43,7 @@ check-not-root
 
 # Options
 profile="${1:?Profile missing}"
+repo=
 version=
 cli_version=
 
@@ -55,10 +56,14 @@ fi
 if file=$(cfg-get "${profile}" services/local.cfg); then
     cfg-eval "${file}" php
 fi
+[[ -z "${repo}" ]] && error-exit Missing repo
 [[ -z "${version}" ]] && error-exit Missing version
 
-print-header Add APT repo: ppa:ondrej/php...
-sudo add-apt-repository --yes --no-update ppa:ondrej/php
+print-header Add APT repo...
+tmp_file=$(mktemp)
+curl-get https://packages.sury.org/debsuryorg-archive-keyring.deb "${tmp_file}" --progress-meter --progress-bar
+sudo dpkg -i "${tmp_file}"
+echo "${repo}" | sudo tee /etc/apt/sources.list.d/php.list > /dev/null
 print-finish
 
 # Install and configure each PHP version
