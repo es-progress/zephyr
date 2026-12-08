@@ -384,6 +384,7 @@ This module will install and configure [PHP](https://www.php.net/){target=\_blan
 - `services/php/global.d`: directory for PHP's `.ini` configuration files.
 - `services/global.cfg`:
     - `php`: php script settings. Format: INI-file format.
+        - `repo`: APT repository URL for PHP packages
         - `version`: comma-separated list of PHP versions to install
         - `cli_version`: Single PHP version to be used by PHP CLI
 
