@@ -85,6 +85,7 @@ source "${PROJECT_ROOT}/bin/bootstrap.sh"
 check-not-root
 
 profile="${1:?Profile missing}"
+repo=
 web_root=
 def_virt_host_name=
 def_virt_host_subject=
@@ -108,13 +109,17 @@ if file=$(cfg-get "${profile}" services/local.cfg); then
     cfg-eval "${file}" apache
 fi
 
+[[ -z "${repo}" ]] && error-exit Missing repo
 [[ -z "${web_root}" ]] && error-exit Missing web_root
 [[ -z "${def_virt_host_subject}" ]] && error-exit Missing def_virt_host_subject
 [[ -z "${def_virt_host_name}" ]] && error-exit Missing def_virt_host_name
 [[ -z "${root_ca_name}" ]] && error-exit Missing root_ca_name
 
-print-header Add APT repo: ppa:ondrej/apache2...
-sudo add-apt-repository --yes --no-update ppa:ondrej/apache2
+print-header Add APT repo...
+tmp_file=$(mktemp)
+curl-get https://packages.sury.org/debsuryorg-archive-keyring.deb "${tmp_file}" --progress-meter --progress-bar
+sudo dpkg -i "${tmp_file}"
+echo "${repo}" | sudo tee /etc/apt/sources.list.d/apache2.list > /dev/null
 print-finish
 
 install-apt apache2

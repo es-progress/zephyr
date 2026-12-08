@@ -346,6 +346,7 @@ The module is for installation and the configuration of the [Apache web server](
     - `ROOT_CA_NAME`: root CA name (configured in `system/certificate` module)
 - `services/global.cfg`:
     - `apache`: apache script settings. Format: INI-file format.
+        - `repo`: APT repository URL for Apache
         - `web_root`: web root for virtual hosts
         - `def_virt_host_name`: name for default vhost (which will also be used for certificate and key filenames)
         - `def_virt_host_subject`: default virtual host certificate subject
