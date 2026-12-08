@@ -30,6 +30,7 @@ _config() {
 
 # Strict mode
 set -eufo pipefail
+shopt -s inherit_errexit
 IFS=$'\n\t'
 
 source "${PROJECT_ROOT}/bin/bootstrap.sh"
