@@ -26,7 +26,7 @@ _copy-lib() {
 
     print-status Copy library files "[${selector}]..."
     sudo mkdir -p "${lib_global}"
-    find -L "${cfg_dir}" -mindepth 1 -maxdepth 1 -exec sudo cp -r --no-preserve=ownership {} "${lib_global}/" \;
+    find -L "${cfg_dir}" -mindepth 1 -maxdepth 1 -exec sudo cp -R --no-preserve=ownership {} "${lib_global}/" \;
     print-finish
 }
 

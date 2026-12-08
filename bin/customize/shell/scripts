@@ -52,14 +52,14 @@ fi
 if dir=$(cfg-get "${profile}" shell/lib/global.d); then
     print-status Copy shell library "[global]..."
     sudo mkdir -p "${lib_global}"
-    find -L "${dir}" -mindepth 1 -maxdepth 1 -exec sudo cp -r --no-preserve=mode,ownership {} "${lib_global}/" \;
+    find -L "${dir}" -mindepth 1 -maxdepth 1 -exec sudo cp -R --no-preserve=mode,ownership {} "${lib_global}/" \;
     print-finish
 fi
 # shellcheck disable=SC2310,SC2311
 if dir=$(cfg-get "${profile}" shell/lib/local.d); then
     print-status Copy shell library "[local]..."
     mkdir -p "${lib_local}"
-    find -L "${dir}" -mindepth 1 -maxdepth 1 -exec cp -r --no-preserve=mode,ownership {} "${lib_local}/" \;
+    find -L "${dir}" -mindepth 1 -maxdepth 1 -exec cp -R --no-preserve=mode,ownership {} "${lib_local}/" \;
     print-finish
 fi
 

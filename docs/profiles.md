@@ -47,12 +47,12 @@ You can also create from scratch, but an easier way is to copy the default profi
 # Use supplied default profile
 cd ZEPHYR_DIR
 mkdir -p profiles
-cp -r example/profiles/default profiles/
+cp -R example/profiles/default profiles/
 
 # Create a new profile called "bar" based on default
 cd ZEPHYR_DIR
 mkdir -p profiles
-cp -r example/profiles/default profiles/bar
+cp -R example/profiles/default profiles/bar
 ```
 
 ## Profile structure
