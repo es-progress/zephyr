@@ -91,12 +91,6 @@ def_virt_host_subject=
 def_virt_host_cert_key=RSA,rsa_keygen_bits:4096
 root_ca_name=
 
-print-header Add APT repo: ppa:ondrej/apache2...
-sudo add-apt-repository --yes --no-update ppa:ondrej/apache2
-print-finish
-
-install-apt apache2
-
 # shellcheck disable=SC2310,SC2311
 if file=$(cfg-get "${profile}" system/global.cfg); then
     cfg-eval "${file}" certificate
@@ -107,14 +101,10 @@ if file=$(cfg-get "${profile}" system/local.cfg); then
 fi
 # shellcheck disable=SC2310,SC2311
 if file=$(cfg-get "${profile}" services/global.cfg); then
-    _install-module global "${file}"
-    _enable-conf global "${file}"
     cfg-eval "${file}" apache
 fi
 # shellcheck disable=SC2310,SC2311
 if file=$(cfg-get "${profile}" services/local.cfg); then
-    _install-module local "${file}"
-    _enable-conf local "${file}"
     cfg-eval "${file}" apache
 fi
 
@@ -122,6 +112,23 @@ fi
 [[ -z "${def_virt_host_subject}" ]] && error-exit Missing def_virt_host_subject
 [[ -z "${def_virt_host_name}" ]] && error-exit Missing def_virt_host_name
 [[ -z "${root_ca_name}" ]] && error-exit Missing root_ca_name
+
+print-header Add APT repo: ppa:ondrej/apache2...
+sudo add-apt-repository --yes --no-update ppa:ondrej/apache2
+print-finish
+
+install-apt apache2
+
+# shellcheck disable=SC2310,SC2311
+if file=$(cfg-get "${profile}" services/global.cfg); then
+    _install-module global "${file}"
+    _enable-conf global "${file}"
+fi
+# shellcheck disable=SC2310,SC2311
+if file=$(cfg-get "${profile}" services/local.cfg); then
+    _install-module local "${file}"
+    _enable-conf local "${file}"
+fi
 
 print-status Create default web dirs...
 sudo mkdir -p "${web_root}/default"
