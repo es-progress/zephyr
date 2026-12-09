@@ -79,7 +79,6 @@ print-header Add MariaDB APT repo...
 if [[ -n "${gpg_key_path}" ]]; then
     # We need to manually write sources, as add-apt-repository does not support the signed-by option
     echo "${repo}" | sudo tee /etc/apt/sources.list.d/mariadb.list > /dev/null
-    sudo apt-get update
 else
     sudo add-apt-repository --yes "${repo}"
 fi

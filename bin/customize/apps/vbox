@@ -117,7 +117,6 @@ fi
 print-header Add Oracle VirtualBox repo...
 # We need to manually write sources, as add-apt-repository does not support the signed-by option
 echo "${repo}" | sudo tee /etc/apt/sources.list.d/oracle-virtualbox.list > /dev/null
-sudo apt update
 print-finish
 
 install-apt "virtualbox-${version}"
