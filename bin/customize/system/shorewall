@@ -64,6 +64,10 @@ else
     print-finish Already templated, skip.
 fi
 
+print-header Validate configs...
+sudo shorewall check
+print-finish
+
 print-header Start shorewall...
 sudo systemctl enable shorewall.service
 sudo systemctl start shorewall.service
