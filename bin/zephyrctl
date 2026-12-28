@@ -23,7 +23,7 @@ _usage-main() {
     command+=("launch:Launch Ubuntu GUI installer")
     command+=("post-install:OS post-install steps")
     command+=("customize:Customize Ubuntu")
-    command+=("install:Install Zephyr")
+    command+=("install:Self-install Zephyr")
     command+=("uninstall:Uninstall Zephyr")
     command+=("help:Display help")
     sorted_commands_string=$(sort <<<"${command[*]}")
@@ -139,6 +139,7 @@ _usage() {
         subcommands+=("format:Format filesystems on a partition or volume")
         subcommands+=("info:Show disk information")
         subcommands+=("lvm:Setup LVM (volume groups, physical and logical volumes)")
+        subcommands+=("map:Show the contents of disk maps")
         subcommands+=("partition:Partition disk")
         subcommands+=("zap:Delete all partitions and LVM structures on a disk")
         echo -e "\n${TXT_YELLOW}Subcommands:${TXT_NORM}"

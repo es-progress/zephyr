@@ -3,6 +3,10 @@
 `zephyrctl` is a command-line interface (CLI) script that serves as the central control panel for Zephyr :eight_spoked_asterisk:.
 This page outlines the available commands and their usages.
 
+!!! tip
+
+    For the available commands, run `zephyrctl` without any arguments.
+
 ---
 
 ## burn
@@ -90,6 +94,7 @@ encrypt            Encrypt partitions and volumes
 format             Format filesystems on a partition or volume
 info               Show disk information
 lvm                Setup LVM (volume groups, physical and logical volumes)
+map                Show disk maps
 partition          Partition disk
 zap                Delete all partitions and LVM structures on a disk
 ```
@@ -116,7 +121,7 @@ EXTRACTED          Path to save the extracted 'grub.cfg'.
 
 ## help
 
-Obtain information on how to use `zephyrctl` commands.
+More information about specific `zephyrctl` commands.
 
 **Usage**
 
