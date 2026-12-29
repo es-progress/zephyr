@@ -25,17 +25,17 @@ _create-user() {
         return 0
     fi
 
-    existent_users=$(getent passwd | cut -d: -f1)
-    existent_groups=$(getent group | cut -d: -f1)
-
     print-header Create users "[${selector}]..."
     for line in $(cfg-read "${cfg_file}" users); do
         IFS=$' \t' read -r user type groups <<< "${line}"
         IFS=, read -r -a groups <<< "${groups}"
         user=$(eval echo "${user}")
 
+        existent_users=$(getent passwd | cut -d: -f1)
+        existent_groups=$(getent group | cut -d: -f1)
+
         if [[ "${type}" == system ]]; then
-            options=(--system)
+            options=(--system --group)
         else
             options=(--disabled-login --gecos '')
         fi
