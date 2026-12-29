@@ -10,6 +10,18 @@
 ## FUNCTIONS ##
 ###############
 
+## Show the contents of a disk map
+##################################
+_map() {
+    local base_name
+    print-section Disk maps
+    for map in "${disk_maps[@]}"; do
+        base_name=$(basename "${map}")
+        print-header "\n${base_name}"
+        cat "${map}"
+    done
+}
+
 ## Destroy partition table
 ##
 ## @param    $1  Disk device
@@ -528,6 +540,7 @@ profile="${2:?Profile missing}"
 shift 2
 
 # Parse disk maps
+disk_maps=()
 disks=()
 declare -A disk_devices
 declare -A disk_part_prefixes
@@ -538,6 +551,7 @@ declare -A vol_group_lvs
 for map in "${@}"; do
     # shellcheck disable=SC2310,SC2311
     if file=$(cfg-get "${profile}" "install/disk-maps/${map}"); then
+        disk_maps+=("${file}")
         # Parse disks
         for line in $(cfg-read "${file}" disks); do
             IFS=$' \t' read -r -a arguments <<<"${line}"
@@ -624,6 +638,7 @@ case "${subcommand}" in
     format) _format ;;
     info) _disk_info ;;
     lvm) _lvm ;;
+    map) _map ;;
     partition) _partition ;;
     zap) _zap ;;
     *) error-exit Invalid subcommand: "${subcommand}" ;;
